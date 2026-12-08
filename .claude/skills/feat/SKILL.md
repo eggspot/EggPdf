@@ -34,6 +34,9 @@ Implement a feature for EggPdf following the strict loop: write test -> write co
 
 ### Phase 2: Test First (RED)
 
+A task with several features writes the tests of every feature (step 4), runs them once (step 5), then writes the code
+of every feature (step 6) before step 7's one full run. Never build and test one feature, then start the next.
+
 4. **Write tests FIRST** -- this is non-negotiable:
    - Follow naming: `Feature_Condition_ExpectedBehavior`
    - Use xUnit + FluentAssertions, AAA pattern (Arrange, Act, Assert)
