@@ -19,7 +19,9 @@ See `design/architecture/` for detailed component specs (8 docs, ~3,000 lines).
 1. **Zero external dependencies** -- pure managed C#, BCL only. No NuGet packages in the core library.
 2. **Multi-target** -- must compile on netstandard2.0, netstandard2.1, net6.0, net8.0, net9.0, net10.0.
 3. **Performance is the top priority** -- see "Performance First" below. Benchmark every hot-path change. No regressions allowed.
-4. **Test first, always** -- write failing test -> implement -> verify -> fix -> repeat.
+4. **Test first, always** -- write the failing tests before the code they cover. A task writes every feature's tests
+   and code first, then builds and runs the suite once and fixes until green; never a build-and-test loop per feature
+   or per phase (global rule "Write all the code first").
 5. **Infallible parsers** -- HTML/CSS parsers never throw. Produce error nodes / silently ignore.
 6. **Graceful degradation** -- unknown CSS ignored, missing resources produce warnings not crashes.
 
